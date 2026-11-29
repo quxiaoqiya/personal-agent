@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-agent"
+version = "0.1.0"
+description = "A local, extensible personal agent that compiles goals into toolchains"
+requires-python = ">=3.9"
+dependencies = [
+    "psycopg[binary]>=3.2,<3.3; python_version == '3.9'",
+    "psycopg[binary]>=3.2,<4; python_version >= '3.10'",
+]
+
+[project.scripts]
+personal-agent = "personal_agent.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["personal_agent"]

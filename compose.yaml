@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: agent_local
+      POSTGRES_DB: personal_agent
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - agent_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d personal_agent"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+volumes:
+  agent_db:
